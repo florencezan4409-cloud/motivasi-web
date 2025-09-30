@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kata Motivasi</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #36d1dc, #5b86e5);
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      margin: 0;
+    }
+    .container {
+      background: rgba(0,0,0,0.4);
+      padding: 20px 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      max-width: 500px;
+    }
+    #quote {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      min-height: 80px;
+      opacity: 1;
+      transition: opacity 0.8s ease-in-out;
+    }
+    button {
+      background: #fff;
+      color: #333;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+    button:hover {
+      background: #ddd;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Teks awal sebelum ada quote -->
+    <div id="quote">Klik tombol di bawah untuk mendapatkan motivasi ✨</div>
+    <button onclick="newQuote()">Quote Baru</button>
+  </div>
+
+  <script>
+    const quotes = [
+      "Tidak akan ada habisnya jika semuanya terus dipikirin, jalani saja soal sulit atau mudahnya biar Tuhan yang menentukan",
+      "Setiap ada harapan pasti ada rintangan, setiap tujuan pasti ada ujian, tidak mudah bukan berarti menyerah.",
+      "Hidup itu bukan tentang memiliki segalanya, melainkan mampu mensyukuri segala yang kita punya.",
+      "Tidak perlu menjadi orang yang sempurna, karena tidak akan ada habisnya jika mencari orang yang sempurna.",
+      "Jangan terlalu memikirkan apa yang telah terjadi, jika itu baik maka disyukuri, jika itu buruk cukup perbaiki, dan berusaha untuk tidak mengulangi.",
+      "Dari sebuah proses yang kita lewati, kita belajar bahwa semuanya butuh kesabaran yang luar biasa.",
+      "Orang lain tidak akan mengerti seberapa kuat kamu bertahan, meredam isi kepala, menjadikan semuanya baik baik saja, maka jangan lupa genggam tanganmu sendiri, kuatkan pundakmu, karena pada akhirnya yang paling memahami adalah diri sendiri.",
+      "Keberhasilan bukanlah milik orang pintar, tapi milik orang yang senantiasa berusaha.",
+      "Tidak semuanya harus sekarang, tapi semuanya harus diusahakan dari sekarang.",
+      "Seindah apapun kita merencanakan masa depan, tetap sisakan ruang ikhlas bahwa hari esok memang diluar kehendak kita.",
+      "Bersabarlah, kadang kita perlu melewati hal terburuk untuk mendapatkan hal terbaik.",
+      "When life feels a little heavy, remember that I will always support you."
+    ];
+
+    function newQuote() {
+      const index = Math.floor(Math.random() * quotes.length);
+      const quoteBox = document.getElementById("quote");
+
+      // animasi fade-out lalu fade-in
+      quoteBox.style.opacity = 0;
+      setTimeout(() => {
+        quoteBox.innerText = quotes[index];
+        quoteBox.style.opacity = 1;
+      }, 300);
+    }
+  </script>
+</body>
+</html>
